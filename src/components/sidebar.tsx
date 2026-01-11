@@ -30,7 +30,8 @@ export function Sidebar() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    router.push("/login");
+    // Use hard redirect to ensure cookies are fully cleared
+    window.location.href = "/login";
   };
 
   return (

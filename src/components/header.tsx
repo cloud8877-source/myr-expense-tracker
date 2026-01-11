@@ -35,7 +35,8 @@ export function Header({ selectedMonth, onMonthChange }: HeaderProps) {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    router.push("/login");
+    // Use hard redirect to ensure cookies are fully cleared
+    window.location.href = "/login";
   };
 
   const getInitials = (name: string | null | undefined) => {
