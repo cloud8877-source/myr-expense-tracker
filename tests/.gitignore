@@ -1,0 +1,8 @@
+# Test artifacts
+.auth/
+test-results/
+playwright-report/
+coverage/
+
+# Local test config
+*.local.ts

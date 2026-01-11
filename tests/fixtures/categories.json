@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cat-food",
+    "name": "Food & Dining",
+    "icon": "🍔",
+    "is_default": true,
+    "user_id": null,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "cat-transport",
+    "name": "Transport",
+    "icon": "🚗",
+    "is_default": true,
+    "user_id": null,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "cat-groceries",
+    "name": "Groceries",
+    "icon": "🛒",
+    "is_default": true,
+    "user_id": null,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "cat-utilities",
+    "name": "Utilities",
+    "icon": "💡",
+    "is_default": true,
+    "user_id": null,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "cat-entertainment",
+    "name": "Entertainment",
+    "icon": "🎬",
+    "is_default": true,
+    "user_id": null,
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+]

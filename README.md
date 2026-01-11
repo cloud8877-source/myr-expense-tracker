@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MYR Expense Tracker + Budget Coach
+
+A Malaysian expense tracking app with AI-powered budget insights. Track spending in Ringgit (RM), set category budgets, and get personalized financial tips.
+
+## Features
+
+- **OAuth Authentication** - Sign in with Google or GitHub via Supabase Auth
+- **Expense Management** - Add, edit, delete expenses with amount (RM), category, date, and merchant/notes
+- **Monthly Dashboard** - View total spending, category breakdown, and top 5 merchants
+- **Budget Tracking** - Set monthly budgets per category with remaining balance and overspend alerts
+- **CSV Export** - Export expenses for any month
+- **AI Budget Coach** - Get personalized insights powered by Google Gemini
+
+## Tech Stack
+
+- **Frontend**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **UI Components**: shadcn/ui, Recharts
+- **Backend**: Supabase (PostgreSQL + Auth + Row Level Security)
+- **AI**: Google Gemini Flash
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+
+- pnpm
+- Supabase account
+- Google Cloud account (for Gemini API)
+
+### Environment Variables
+
+Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+GOOGLE_AI_API_KEY=your_gemini_api_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Database Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a new Supabase project
+2. Run the migrations in `supabase/migrations/` in order:
+   - `001_initial_schema.sql` - Tables and RLS policies
+   - `002_seed_categories.sql` - Default expense categories
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+```bash
+pnpm install
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Row Level Security (RLS) enforces data isolation at the database level
+- Users can only access their own expenses and budgets
+- OAuth-only authentication (no passwords stored)
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm dev          # Start development server
+pnpm build        # Build for production
+pnpm test         # Run unit tests
+pnpm test:e2e     # Run E2E tests
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
