@@ -49,3 +49,7 @@ next-env.d.ts
 
 # gemini clipboard (local)
 .gemini-clipboard/
+
+# cloudflare build output
+.open-next/
+.wrangler/

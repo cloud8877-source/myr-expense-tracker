@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { Suspense, useEffect, useState, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useMonth } from "@/components/month-context";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ import { ExpenseForm } from "@/components/expense-form";
 import type { ExpenseWithCategory } from "@/lib/supabase/types";
 import { toast } from "sonner";
 
-export default function ExpensesPage() {
+function ExpensesContent() {
   const { selectedMonth } = useMonth();
   const supabase = createClient();
   const searchParams = useSearchParams();
@@ -231,5 +231,13 @@ export default function ExpensesPage() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+  );
+}
+
+export default function ExpensesPage() {
+  return (
+    <Suspense fallback={<div className="text-center py-8 text-muted-foreground">Loading...</div>}>
+      <ExpensesContent />
+    </Suspense>
   );
 }
